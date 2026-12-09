@@ -1,0 +1,26 @@
+name: LEMP Server Images on Docker Hub
+on:
+  push:
+    branches:
+      - main
+jobs:
+  Docker-LEMP:
+    runs-on: self-hosted
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      DOCKER_USER: ${{ secrets.DOCKER_USER }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Docker and Compose
+        run: |
+          docker --version
+          docker compose version
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USER }}
+          password: ${{ secrets.DOCKER_PASS }}
+      - name: Build images with the build number tag
+        run: docker compose build
+      - name: Push images to Docker Hub
+        run: docker compose push

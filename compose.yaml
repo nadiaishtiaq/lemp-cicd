@@ -1,0 +1,9 @@
+services:
+  nginx:
+    build: ./nginx
+    image: ${DOCKER_USER}/lemp-nginx:${BUILD_NUMBER:-latest}
+    ports:
+      - "8080:80"
+  php:
+    build: ./php
+    image: ${DOCKER_USER}/lemp-php:${BUILD_NUMBER:-latest}
